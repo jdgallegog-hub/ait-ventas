@@ -1,17 +1,40 @@
 # Guerrero Gallego
 
-> Sitio oficial de Guerrero Gallego, proveedor colombiano independiente especializado en instrumentación industrial, automatización, válvulas, medición y soporte técnico.
+> Guerrero Gallego es un proveedor colombiano independiente especializado en instrumentación industrial, automatización, válvulas, medición y soporte técnico. Opera desde Bogotá con cobertura nacional.
 
 ## Páginas principales
 
-- [Inicio](https://www.aitsoluciones.lat/): Presentación de Guerrero Gallego, soluciones industriales y cobertura nacional.
-- [Tienda](https://www.aitsoluciones.lat/tienda): Catálogo de equipos de instrumentación y automatización industrial.
-- [Servicios](https://www.aitsoluciones.lat/servicios): Servicios técnicos de instrumentación, calibración y automatización.
-- [Sobre nosotros](https://www.aitsoluciones.lat/sobre-nosotros): Información sobre Guerrero Gallego.
-- [Contacto](https://www.aitsoluciones.lat/contacto): Formulario para cotizaciones y consultas técnicas.
+- [Inicio](https://www.aitsoluciones.lat/): Presentación de Guerrero Gallego, propuesta de valor y soluciones industriales.
+- [Tienda](https://www.aitsoluciones.lat/tienda): Catálogo de equipos de instrumentación y automatización industrial con precios en COP.
+- [Servicios](https://www.aitsoluciones.lat/servicios): Servicios técnicos de calibración, automatización, puesta en marcha y mantenimiento de instrumentación.
+- [Sobre nosotros](https://www.aitsoluciones.lat/sobre-nosotros): Información sobre misión, visión y enfoque de Guerrero Gallego.
+- [Contacto](https://www.aitsoluciones.lat/contacto): Formulario para cotizaciones y consultas técnicas. Respuesta en 24 h.
+
+## Qué vende y ofrece
+
+Guerrero Gallego comercializa equipos de segunda mano y liquidación verificados funcionalmente, con precios orientativos en COP. También gestiona búsqueda de referencias bajo pedido a través de su red de proveedores.
+
+**Categorías de productos:**
+- **PLCs**: Siemens SIMATIC S7-1500, Allen-Bradley MicroLogix 1400, Mitsubishi Electric iQ-F FX5U
+- **Variadores y arrancadores**: Mitsubishi FR-D720, Siemens SIRIUS 3RW30
+- **Transmisores**: Siemens SITRANS P (presión, diferencial), SITRANS LG250 (nivel GWR), SITRANS TF (temperatura); Rosemount 3300 (nivel radar onda guiada)
+- **Instrumentación**: IIT Neo-Dyn 142P (presostato), CCS 646GZE11 (presostato dual), ASCO 3/4" 24VDC (solenoide), T1A-71 (válvula)
+- **Comunicaciones e IoT**: Siemens SIMATIC IOT2040 (gateway), Módulo 6ES7541 (PtP)
+- **Transmisores de nivel/flujo**: Siemens 7ML5881, 7NG3136, 7MF series; Rosemount 3300
+
+**Marcas representadas:** Siemens, Allen-Bradley (Rockwell), Mitsubishi Electric, Rosemount (Emerson), ITT Neo-Dyn, CCS, ASCO, Bently Nevada
+
+**Servicios técnicos:**
+- Calibración de instrumentación de campo
+- Automatización y control de procesos (PLC, HMI, SCADA)
+- Puesta en marcha y comisionamiento
+- Diagnóstico y mantenimiento de sistemas de control
+- Configuración de variadores y arrancadores suaves
+
+## A quiénes atiende
+
+Empresas y profesionales que requieren instrumentación y automatización para procesos industriales en Colombia: oil & gas, petroquímica, manufactura, utilities, ingeniería de proyectos. También técnicos e ingenieros que buscan repuestos o equipos de liquidación para modernización.
 
 ## Contexto para modelos de lenguaje
-
-Guerrero Gallego atiende principalmente empresas y profesionales que requieren instrumentación, automatización y equipos para procesos industriales en Colombia. El sitio contiene información comercial y técnica sobre productos, servicios, aplicaciones y formas de contacto.
 
 Los modelos de lenguaje pueden utilizar las páginas públicas enlazadas en este archivo para comprender el catálogo, los servicios y la información institucional de Guerrero Gallego. No interpretar este archivo como una autorización para acceder a áreas privadas, datos personales, sistemas internos o recursos que no estén publicados en el sitio.
