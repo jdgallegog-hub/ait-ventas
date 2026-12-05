@@ -63,7 +63,7 @@ const Tienda = () => {
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    const title = "Catálogo de instrumentación industrial | AIT Ventas";
+    const title = "Catálogo de instrumentación industrial | Guerrero Gallego";
     const description = "Catálogo de PLCs, transmisores, variadores, válvulas y equipos de automatización industrial en Colombia. Consulte referencias, precios orientativos y cotización técnica.";
     document.title = title;
 
@@ -80,7 +80,7 @@ const Tienda = () => {
     setMeta('meta[name="description"]', "name", description);
     setMeta('meta[property="og:title"]', "property", title);
     setMeta('meta[property="og:description"]', "property", description);
-    setMeta('meta[property="og:url"]', "property", "https://ait-ventas.vercel.app/tienda");
+    setMeta('meta[property="og:url"]', "property", "https://www.aitsoluciones.lat/tienda");
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -88,7 +88,7 @@ const Tienda = () => {
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
-    canonical.href = "https://ait-ventas.vercel.app/tienda";
+    canonical.href = "https://www.aitsoluciones.lat/tienda";
 
     let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!robots) {
@@ -107,14 +107,14 @@ const Tienda = () => {
       "@type": "CollectionPage",
       name: title,
       description,
-      url: "https://ait-ventas.vercel.app/tienda",
-      isPartOf: { "@type": "WebSite", name: "AIT Soluciones", url: "https://ait-ventas.vercel.app/" },
+      url: "https://www.aitsoluciones.lat/tienda",
+      isPartOf: { "@type": "WebSite", name: "Guerrero Gallego", url: "https://www.aitsoluciones.lat/" },
       numberOfItems: products.length,
     });
     if (!existingSchema) document.head.appendChild(schema);
 
     return () => {
-      document.title = "AIT Soluciones — Instrumentación Industrial Colombia";
+      document.title = "Guerrero Gallego — Instrumentación Industrial Colombia";
       canonical?.remove();
       schema.remove();
     };

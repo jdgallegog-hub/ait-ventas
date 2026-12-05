@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ait-ventas.vercel.app/sitemap.xml
+Sitemap: https://www.aitsoluciones.lat/sitemap.xml

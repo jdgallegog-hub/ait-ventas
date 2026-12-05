@@ -19,7 +19,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
-const PageFallback = () => <div className="flex min-h-[45vh] items-center justify-center bg-background text-sm font-mono uppercase tracking-[0.18em] text-primary">Cargando AIT Ventas...</div>;
+const PageFallback = () => <div className="flex min-h-[45vh] items-center justify-center bg-background text-sm font-mono uppercase tracking-[0.18em] text-primary">Cargando Guerrero Gallego...</div>;
 
 const App = () => (
   <QueryClientProvider client={queryClient}>

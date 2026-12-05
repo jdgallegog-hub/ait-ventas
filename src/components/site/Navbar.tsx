@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import aitLogo from "@/assets/ait-logo.png";
+import ggLogo from "@/assets/gg-logo.svg";
 
 const links = [
   { to: "/", label: "Inicio" },
@@ -37,13 +37,14 @@ export const Navbar = () => {
       )}
     >
       <div className="container flex h-16 md:h-20 items-center justify-between">
-        <Link to="/" className="flex items-center group" aria-label="AIT Soluciones Automáticas - Inicio">
+        <Link to="/" className="flex items-center group" aria-label="Guerrero Gallego - Inicio">
           <img
-            src={aitLogo}
-            alt="AIT Soluciones Automáticas"
-            className="h-10 md:h-12 w-auto object-contain"
-            width={101}
-            height={40}
+            src={ggLogo}
+            alt="Guerrero Gallego"
+            className="h-10 md:h-12 w-auto object-contain text-white"
+            style={{ filter: "invert(1)" }}
+            width={160}
+            height={48}
             decoding="async"
           />
         </Link>
