@@ -4,13 +4,21 @@ import { products } from "@/data/products";
 
 const SITE_URL = "https://www.aitsoluciones.lat";
 const pages: Record<string, [string, string]> = {
-  "/": ["Guerrero Gallego | Instrumentación y Automatización Industrial en Colombia", "Instrumentación industrial, PLC, transmisores, válvulas, variadores y soporte técnico en Colombia. Buscamos referencias y alternativas para sus requerimientos."],
-  "/tienda": ["Tienda de Instrumentación y Automatización Industrial | Guerrero Gallego", "Catálogo de PLC, transmisores, variadores, válvulas y equipos industriales. Consulte disponibilidad y cotización en Colombia."],
-  "/servicios": ["Servicios de Instrumentación y Automatización Industrial | Guerrero Gallego", "Calibración, automatización, puesta en marcha, diagnóstico y mantenimiento de instrumentación y control industrial."],
-  "/sobre-nosotros": ["Sobre Guerrero Gallego | Instrumentación y Automatización Industrial", "Suministro de equipos de instrumentación, automatización y soporte técnico para industria desde Bogotá, Colombia."],
-  "/contacto": ["Cotización de Equipos Industriales | Guerrero Gallego", "Solicite una cotización técnica de PLC, transmisores, válvulas, variadores, instrumentación o servicios industriales. Atención desde Bogotá."],
-  "/privacidad": ["Política de Privacidad | Guerrero Gallego", "Política de tratamiento de datos personales de Guerrero Gallego."],
+  "/": ["Guerrero Gallego | Instrumentación Industrial Colombia", "Instrumentación industrial, PLC, transmisores, válvulas y variadores en Colombia. Validación técnica local. Bogotá."],
+  "/tienda": ["Catálogo Industrial — PLCs, Transmisores | Guerrero Gallego", "Catálogo de PLCs, transmisores, variadores, válvulas e instrumentación industrial. Disponibilidad y cotización en Colombia."],
+  "/servicios": ["Servicios Industriales: Calibración y Automatización | GG", "Calibración, automatización, puesta en marcha, diagnóstico y mantenimiento de instrumentación y control industrial."],
+  "/sobre-nosotros": ["Quiénes Somos | Guerrero Gallego Instrumentación", "Suministro de equipos de instrumentación, automatización y soporte técnico para la industria. Bogotá, Colombia."],
+  "/contacto": ["Solicitar Cotización Industrial | Guerrero Gallego", "Solicite una cotización técnica de PLCs, transmisores, válvulas o servicios industriales. Respuesta en 24 h. Bogotá."],
+  "/privacidad": ["Política de Privacidad | Guerrero Gallego", "Política de tratamiento de datos personales de Guerrero Gallego. Consulte sus derechos y el uso de su información."],
   "/terminos": ["Términos y Condiciones | Guerrero Gallego", "Condiciones de uso del catálogo, solicitudes de cotización, disponibilidad y servicios técnicos de Guerrero Gallego."],
+};
+
+/** Trunca a máx. 155 chars en límite de palabra, añade «…» si se cortó. */
+const truncateDescription = (text: string, max = 155): string => {
+  const clean = text.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\x00-\x7FÀ-ɏЀ-ӿ]/g, "").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max).replace(/\s+\S*$/, "");
+  return cut + "…";
 };
 
 const upsertMeta = (selector: string, attribute: "content" | "property", value: string) => {
@@ -31,7 +39,23 @@ export function SEO() {
     const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
     const product = normalizedPath.startsWith("/tienda/") ? products.find((p) => p.sku === decodeURIComponent(normalizedPath.split("/").pop() || "")) : undefined;
     const isKnownPage = Boolean(pages[normalizedPath] || product);
-    const [title, description] = product ? [`${product.name} | ${product.brand} | Guerrero Gallego`, `${product.description} Consulte disponibilidad, compatibilidad y cotización en Colombia.`] : pages[normalizedPath] || pages["/"];
+    // Para SEO del producto: si el título supera 60 chars, omitimos el brand para ahorrar espacio.
+    const productSeoTitle = (() => {
+      if (!product) return "";
+      const full = `${product.name} | ${product.brand} | Guerrero Gallego`;
+      if (full.length <= 60) return full;
+      const short = `${product.name} | Guerrero Gallego`;
+      if (short.length <= 60) return short;
+      // Último recurso: truncar el nombre del producto
+      const maxName = 60 - " | Guerrero Gallego".length;
+      return `${product.name.slice(0, maxName).replace(/\s\S*$/, "")}… | Guerrero Gallego`;
+    })();
+    const [title, description] = product
+      ? [
+          productSeoTitle,
+          truncateDescription(`${product.description} Consulte disponibilidad y cotización en Colombia.`),
+        ]
+      : pages[normalizedPath] || pages["/"];
     const canonical = SITE_URL + normalizedPath;
 
     document.title = title;
