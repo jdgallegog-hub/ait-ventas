@@ -2,7 +2,7 @@ import { MessageCircle } from "lucide-react";
 
 const PHONE = "573005747839";
 const MESSAGE =
-  "Hola, necesito asesoría con instrumentación industrial.";
+  "Hola, necesito cotizar un equipo de instrumentación o automatización industrial.";
 
 export const WhatsAppFAB = () => {
   const href = `https://wa.me/${PHONE}?text=${encodeURIComponent(MESSAGE)}`;

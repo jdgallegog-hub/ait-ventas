@@ -42,7 +42,11 @@ export function SEO() {
     upsertMeta('meta[property="og:description"]', "property", description);
     upsertMeta('meta[property="og:url"]', "property", canonical);
     upsertMeta('meta[property="og:type"]', "property", product ? "product" : "website");
-    if (product) upsertMeta('meta[property="og:image"]', "property", new URL(product.image, SITE_URL).toString());
+    const ogImage = product
+      ? new URL(product.image, SITE_URL).toString()
+      : SITE_URL + "/og-image.png";
+    upsertMeta('meta[property="og:image"]', "property", ogImage);
+    upsertMeta('meta[name="twitter:image"]', "name", ogImage);
 
     if (product) {
       upsertJsonLd("ait-product-schema", { "@context": "https://schema.org", "@type": "Product", name: product.name, description: product.description, image: [new URL(product.image, SITE_URL).toString()], sku: product.sku, brand: { "@type": "Brand", name: product.brand }, category: product.category, offers: product.price !== null ? { "@type": "Offer", url: canonical, priceCurrency: "COP", price: product.price, availability: "https://schema.org/InStock", seller: { "@type": "Organization", name: "Guerrero Gallego" } } : undefined });

@@ -32,14 +32,44 @@ const Contacto = () => {
     }
     setSending(true);
     if (!supabase) {
+      // Sin base de datos: armar el mensaje completo y abrir WhatsApp directamente
+      const waText = [
+        `*Cotización técnica — Guerrero Gallego*`,
+        ``,
+        `*Nombre:* ${normalizedForm.name}`,
+        `*Empresa:* ${normalizedForm.company}`,
+        `*Correo:* ${normalizedForm.email}`,
+        `*Teléfono:* ${normalizedForm.phone}`,
+        `*Categoría:* ${normalizedForm.topic}`,
+        ``,
+        `*Requerimiento:*`,
+        normalizedForm.message,
+      ].join("\n");
       setSending(false);
-      toast({ title: "Formulario temporalmente no disponible", description: "Escríbanos directamente por WhatsApp para agilizar su requerimiento.", variant: "destructive" });
+      window.open(`https://wa.me/573005747839?text=${encodeURIComponent(waText)}`, "_blank");
+      toast({ title: "Redirigiendo a WhatsApp", description: "Se abrirá WhatsApp con su solicitud lista para enviar." });
+      setForm(emptyForm);
       return;
     }
     const { error } = await supabase.from("contact_requests").insert(normalizedForm);
     setSending(false);
     if (error) {
-      toast({ title: "No pudimos registrar la solicitud", description: "Escríbanos directamente por WhatsApp o intente nuevamente en unos minutos.", variant: "destructive" });
+      // Fallback a WhatsApp si falla la base de datos
+      const waText = [
+        `*Cotización técnica — Guerrero Gallego*`,
+        ``,
+        `*Nombre:* ${normalizedForm.name}`,
+        `*Empresa:* ${normalizedForm.company}`,
+        `*Correo:* ${normalizedForm.email}`,
+        `*Teléfono:* ${normalizedForm.phone}`,
+        `*Categoría:* ${normalizedForm.topic}`,
+        ``,
+        `*Requerimiento:*`,
+        normalizedForm.message,
+      ].join("\n");
+      window.open(`https://wa.me/573005747839?text=${encodeURIComponent(waText)}`, "_blank");
+      toast({ title: "Solicitud enviada por WhatsApp", description: "Se abrirá WhatsApp con su requerimiento completo." });
+      setForm(emptyForm);
       return;
     }
     toast({ title: "Solicitud recibida", description: "Revisaremos su requerimiento y le responderemos en menos de 24 horas hábiles." });
@@ -77,7 +107,7 @@ const Contacto = () => {
           </div>
           <div className="mt-5 space-y-2"><Label htmlFor="topic">Tipo de requerimiento *</Label><select id="topic" name="topic" value={form.topic} onChange={(event) => updateField("topic", event.target.value)} className="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" required><option value="" disabled>Seleccione una categoría</option><option value="PLC">PLC y control</option><option value="Variadores">Variadores y arranque</option><option value="Transmisores">Transmisores</option><option value="Instrumentación">Instrumentación de campo</option><option value="Válvulas">Válvulas de control</option><option value="Motores">Motores</option><option value="Comunicaciones">Comunicaciones industriales</option><option value="Calibración">Calibración / mantenimiento</option><option value="Otro">Otro requerimiento</option></select></div>
           <div className="mt-5 space-y-2"><Label htmlFor="message">Requerimiento *</Label><Textarea id="message" name="message" rows={7} required minLength={10} maxLength={4000} value={form.message} onChange={(event) => updateField("message", event.target.value)} placeholder="Marca / modelo o referencia, cantidad, aplicación, fecha requerida y cualquier dato técnico disponible..." /></div>
-          <Button type="submit" variant="hero" size="lg" className="mt-7 w-full" disabled={sending}>{sending ? "Registrando solicitud..." : <>Solicitar cotización <Send /></>}</Button>
+          <Button type="submit" variant="hero" size="lg" className="mt-7 w-full" disabled={sending}>{sending ? "Enviando..." : <><MessageCircle className="h-5 w-5" />Solicitar cotización por WhatsApp</>}</Button>
           <p className="mt-4 flex items-start justify-center gap-2 text-center text-xs leading-relaxed text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Sus datos se utilizarán exclusivamente para atender esta solicitud comercial.</p>
         </form>
 
