@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import ggLogo from "@/assets/gg-logo.svg";
+import ggLogo from "@/assets/gg-logo.png";
 
 const links = [
   { to: "/", label: "Inicio" },
@@ -41,8 +41,7 @@ export const Navbar = () => {
           <img
             src={ggLogo}
             alt="Guerrero Gallego"
-            className="h-10 md:h-12 w-auto object-contain text-white"
-            style={{ filter: "invert(1)" }}
+            className="h-10 md:h-12 w-auto object-contain"
             width={160}
             height={48}
             decoding="async"
